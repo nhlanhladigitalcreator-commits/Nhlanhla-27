@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhlanhla #27 and Beyond</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --text: #1F1D1A;
+      --muted: #6E685F;
+      --accent: #8C5E58;
+      --accent-soft: rgba(140, 94, 88, 0.12);
+      --border: #E6DFD5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header & Theme Controls */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .theme-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 10px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .theme-bar span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .swatch:hover { transform: scale(1.15); }
+
+    input[type="color"] {
+      border: none;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      background: none;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], input[type="time"], input[type="date"], textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button.primary:hover { opacity: 0.9; }
+
+    /* Lists (Tasks & Schedule) */
+    ul.item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    ul.item-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    ul.item-list li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding-left: 8px;
+    }
+
+    /* Calendar Grid */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-day-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-cell {
+      padding: 8px 4px;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .cal-cell.today {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .cal-cell.has-event {
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Journal & Pinterest */
+    .journal-entry {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .journal-entry small {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pinterest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .pin-box {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Custom Theme Picker -->
+    <header>
+      <div class="brand">
+        <h1>Nhlanhla #27 and Beyond</h1>
+        <p>Personal OS • Rebrand Era • Daily Routine & Vision</p>
+      </div>
+      <div class="theme-bar">
+        <span>Theme:</span>
+        <button class="swatch" style="background:#FAF7F2;" title="Editorial Cream" onclick="applyPreset('#FAF7F2','#FFFFFF','#1F1D1A','#8C5E58')"></button>
+        <button class="swatch" style="background:#141416;" title="Midnight Luxe" onclick="applyPreset('#141416','#1E1E22','#F4F4F6','#D4A373')"></button>
+        <button class="swatch" style="background:#F2F5F0;" title="Matcha Sage" onclick="applyPreset('#F2F5F0','#FFFFFF','#1D261B','#4F772D')"></button>
+        <button class="swatch" style="background:#FDF2F5;" title="Soft Rose" onclick="applyPreset('#FDF2F5','#FFFFFF','#2B1920','#C95D7F')"></button>
+        <input type="color" id="customAccent" value="#8C5E58" title="Pick Custom Accent Color" onchange="applyCustomAccent(this.value)">
+      </div>
+    </header>
+
+    <!-- View Filter Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterView('all', this)">All Dashboard</button>
+      <button class="tab-btn" onclick="filterView('daily', this)">Schedule & Tasks</button>
+      <button class="tab-btn" onclick="filterView('writing', this)">Notes & Journal</button>
+      <button class="tab-btn" onclick="filterView('vision', this)">Calendar & Pinterest</button>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <div class="grid">
+      <!-- 1. Day-to-Day Schedule -->
+      <div class="card section-daily">
+        <h2>Day-to-Day Schedule <span class="badge">ROUTINE</span></h2>
+        <div class="input-row">
+          <input type="time" id="schedTime" style="max-width:115px;">
+          <input type="text" id="schedText" placeholder="e.g. Study block / Content shoot...">
+          <button class="primary" onclick="addSchedule()">Add</button>
+        </div>
+        <ul class="item-list" id="scheduleList"></ul>
+      </div>
+
+      <!-- 2. Day-to-Day Tasks & Rebrand Tracker -->
+      <div class="card section-daily">
+        <h2>Daily Tasks & Rebrand <span class="badge" id="taskCount">0 Done</span></h2>
+        <div class="input-row">
+          <input type="text" id="taskText" placeholder="Add a daily task or rebrand milestone...">
+          <button class="primary" onclick="addTask()">Add</button>
+        </div>
+        <ul class="item-list" id="taskList"></ul>
+      </div>
+
+      <!-- 3. Interactive Calendar -->
+      <div class="card section-vision">
+        <h2>My Calendar <span class="badge">2027 & BEYOND</span></h2>
+        <div class="cal-header">
+          <button class="tab-btn" style="padding:4px 10px;" onclick="changeMonth(-1)">‹</button>
+          <span id="calMonthYear"></span>
+          <button class="tab-btn" style="padding:4px 10px;" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="input-row" style="margin-top:14px;">
+          <input type="text" id="calEventText" placeholder="Add note for selected date...">
+          <button class="primary" onclick="saveCalEvent()">Save</button>
+        </div>
+        <p id="selectedDateLabel" style="font-size:0.82rem; color:var(--muted);"></p>
+      </div>
+
+      <!-- 4. Quick Notes -->
+      <div class="card section-writing">
+        <h2>Quick Notes <span class="badge">AUTO-SAVED</span></h2>
+        <textarea id="quickNotes" placeholder="Brain dump, content hooks, study reminders, or rebrand ideas..." oninput="saveNotes()"></textarea>
+      </div>
+
+      <!-- 5. Personal Journal -->
+      <div class="card section-writing">
+        <h2>Daily Journal <span class="badge">REFLECTION</span></h2>
+        <textarea id="journalInput" style="min-height:100px;" placeholder="How is the #27 and beyond era feeling today?"></textarea>
+        <button class="primary" style="margin-top:10px; width:100%;" onclick="addJournal()">Save Journal Entry</button>
+        <div id="journalFeed" style="max-height:200px; overflow-y:auto; margin-top:10px;"></div>
+      </div>
+
+      <!-- 6. Pinterest Vision Boards -->
+      <div class="card section-vision" style="grid-column: 1 / -1;">
+        <h2>Pinterest Vision Boards <span class="badge">AESTHETIC & MOOD</span></h2>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+          Paste any public Pinterest board URL below (e.g., <code>https://pinterest.com</code>) to attach it to your dashboard.
+        </p>
+        <div class="input-row">
+          <input type="text" id="pinUrl" placeholder="https://pinterest.com">
+          <button class="primary" onclick="addPinterestBoard()">Attach Board</button>
+        </div>
+        <div class="pinterest-grid" id="pinterestContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Pinterest Widget Script -->
+  <script async defer src="pinterest.com"></script>
+
+  <script>
+    // --- THEME ENGINE ---
+    function applyPreset(bg, card, text, accent) {
+      const theme = { bg, card, text, accent };
+      localStorage.setItem('nhlanhla_theme', JSON.stringify(theme));
+      renderTheme(theme);
+    }
+
+    function applyCustomAccent(hex) {
+      const saved = JSON.parse(localStorage.getItem('nhlanhla_theme')) || {
+        bg: '#FAF7F2', card: '#FFFFFF', text: '#1F1D1A', accent: hex
+      };
+      saved.accent = hex;
+      localStorage.setItem('nhlanhla_theme', JSON.stringify(saved));
+      renderTheme(saved);
+    }
+
+    function renderTheme(t) {
+      document.documentElement.style.setProperty('--bg', t.bg);
+      document.documentElement.style.setProperty('--card', t.card);
+      document.documentElement.style.setProperty('--text', t.text);
+      document.documentElement.style.setProperty('--accent', t.accent);
+      document.getElementById('customAccent').value = t.accent;
+    }
+
+    const savedTheme = JSON.parse(localStorage.getItem('nhlanhla_theme'));
+    if (savedTheme) renderTheme(savedTheme);
+
+    // --- TABS ---
+    function filterView(section, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (section === 'all' || card.classList.contains('section-' + section)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- SCHEDULE ---
+    let schedules = JSON.parse(localStorage.getItem('nhlanhla_sched')) || [
+      { time: '08:00', text: 'Morning mindset & skincare routine' },
+      { time: '10:00', text: 'Deep work: Study & coding practice' }
+    ];
+
+    function renderSchedule() {
+      schedules.sort((a, b) => a.time.localeCompare(b.time));
+      const list = document.getElementById('scheduleList');
+      list.innerHTML = schedules.map((s, i) => `
+        <li>
+          <span><strong>${s.time}</strong> — ${s.text}</span>
+          <button class="del-btn" onclick="delSchedule(${i})">✕</button>
+        </li>
+      `).join('');
+      localStorage.setItem('nhlanhla_sched', JSON.stringify(schedules));
+    }
+
+    function addSchedule() {
+      const time = document.getElementById('schedTime').value || '09:00';
+      const text = document.getElementById('schedText').value.trim();
+      if (!text) return;
+      schedules.push({ time, text });
+      document.getElementById('schedText').value = '';
+      renderSchedule();
+    }
+
+    function delSchedule(i) { schedules.splice(i, 1); renderSchedule(); }
+    renderSchedule();
+
+    // --- TASKS ---
+    let tasks = JSON.parse(localStorage.getItem('nhlanhla_tasks')) || [
+      { text: 'Update LinkedIn & portfolio aesthetic', done: false },
+      { text: 'Complete daily skill-building module', done: false }
+    ];
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const doneCount = tasks.filter(t => t.done).length;
+      document.getElementById('taskCount').innerText = `${doneCount}/${tasks.length} Done`;
+      list.innerHTML = tasks.map((t, i) => `
+        <li class="${t.done ? 'done' : ''}">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})">
+            <span>${t.text}</span>
+          </label>
+          <button class="del-btn" onclick="delTask(${i})">✕</button>
+        </li>
+      `).join('');
+      localStorage.setItem('nhlanhla_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const text = document.getElementById('taskText').value.trim();
+      if (!text) return;
+      tasks.push({ text, done: false });
+      document.getElementById('taskText').value = '';
+      renderTasks();
+    }
+
+    function toggleTask(i) { tasks[i].done = !tasks[i].done; renderTasks(); }
+    function delTask(i) { tasks.splice(i, 1); renderTasks(); }
+    renderTasks();
+
+    // --- CALENDAR ---
+    let calDate = new Date();
+    let selectedDateKey = calDate.toISOString().split('T')[0];
+    let calEvents = JSON.parse(localStorage.getItem('nhlanhla_cal')) || {};
+
+    function renderCalendar() {
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      document.getElementById('calMonthYear').innerText = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-day-name">${d}</div>`).join('');
+
+      for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isToday = key === todayStr ? 'today' : '';
+        const hasEv = calEvents[key] ? 'has-event' : '';
+        grid.innerHTML += `<div class="cal-cell ${isToday} ${hasEv}" onclick="selectDate('${key}')">${d}</div>`;
+      }
+      updateSelectedLabel();
+    }
+
+    function selectDate(key) {
+      selectedDateKey = key;
+      document.getElementById('calEventText').value = calEvents[key] || '';
+      updateSelectedLabel();
+    }
+
+    function saveCalEvent() {
+      const val = document.getElementById('calEventText').value.trim();
+      if (val) calEvents[selectedDateKey] = val;
+      else delete calEvents[selectedDateKey];
+      localStorage.setItem('nhlanhla_cal', JSON.stringify(calEvents));
+      renderCalendar();
+    }
+
+    function updateSelectedLabel() {
+      const ev = calEvents[selectedDateKey] ? ` — ${calEvents[selectedDateKey]}` : ' (No events)';
+      document.getElementById('selectedDateLabel').innerText = `Selected: ${selectedDateKey}${ev}`;
+    }
+
+    function changeMonth(delta) {
+      calDate.setMonth(calDate.getMonth() + delta);
+      renderCalendar();
+    }
+    renderCalendar();
+
+    // --- QUICK NOTES ---
+    document.getElementById('quickNotes').value = localStorage.getItem('nhlanhla_notes') || '';
+    function saveNotes() {
+      localStorage.setItem('nhlanhla_notes', document.getElementById('quickNotes').value);
+    }
+
+    // --- JOURNAL ---
+    let journals = JSON.parse(localStorage.getItem('nhlanhla_journal')) || [];
+    function renderJournal() {
+      const feed = document.getElementById('journalFeed');
+      feed.innerHTML = journals.map((j, i) => `
+        <div class="journal-entry">
+          <small>${j.date} <span style="float:right; cursor:pointer;" onclick="delJournal(${i})">✕</span></small>
+          <div>${j.text}</div>
+        </div>
+      `).join('');
+      localStorage.setItem('nhlanhla_journal', JSON.stringify(journals));
+    }
+
+    function addJournal() {
+      const text = document.getElementById('journalInput').value.trim();
+      if (!text) return;
+      const date = new Date().toLocaleDateString('en-ZA', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+      journals.unshift({ date, text });
+      document.getElementById('journalInput').value = '';
+      renderJournal();
+    }
+
+    function delJournal(i) { journals.splice(i, 1); renderJournal(); }
+    renderJournal();
+
+    // --- PINTEREST BOARDS ---
+    let boards = JSON.parse(localStorage.getItem('nhlanhla_pins')) || [];
+    function renderBoards() {
+      const container = document.getElementById('pinterestContainer');
+      if (boards.length === 0) {
+        container.innerHTML = `<p style="font-size:0.85rem; color:var(--muted);">No boards attached yet. Paste a Pinterest board link above to display it here.</p>`;
+        return;
+      }
+      container.innerHTML = boards.map((url, i) => `
+        <div class="pin-box">
+          <div style="text-align:right; margin-bottom:6px;">
+            <button class="del-btn" onclick="delBoard(${i})">Remove ✕</button>
+          </div>
+          <a data-pin-do="embedBoard" data-pin-board-width="260" data-pin-scale-height="240" data-pin-scale-width="80" href="${url}"></a>
+        </div>
+      `).join('');
+      if (window.PinUtils) window.PinUtils.build();
+      localStorage.setItem('nhlanhla_pins', JSON.stringify(boards));
+    }
+
+    function addPinterestBoard() {
+      const url = document.getElementById('pinUrl').value.trim();
+      if (!url.includes('pinterest.')) return alert('Please enter a valid Pinterest board URL.');
+      boards.push(url);
+      document.getElementById('pinUrl').value = '';
+      renderBoards();
+    }
+
+    function delBoard(i) { boards.splice(i, 1); renderBoards(); }
+    renderBoards();
+  </script>
+</body>
+</html>
